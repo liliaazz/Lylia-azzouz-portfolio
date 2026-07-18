@@ -19,24 +19,21 @@ export const HEADLINE_WORDS: HeadlineWord[] = [
   { text: 'Intelligent', accent: 'yellow' },
   { text: 'Systems',     accent: 'none'   },
   { text: 'For',         accent: 'none'   },
-  { text: 'A',           accent: 'none'   },
-  { text: 'Connected',   accent: 'blue'   },
-  { text: 'Future.',     accent: 'none'   },
+  { text: 'Real',   accent: 'blue'   },
+  { text: 'Impact',     accent: 'none'   },
 ]
 
 export const SUBHEADLINE =
-  'I combine Artificial Intelligence, Telecommunications, and Technology Leadership to create solutions that solve meaningful problems and shape the future.'
+  'I combine Artificial Intelligence, Network & Telecommunications, and Leadership to create solutions that solve meaningful problems and shape the future.'
 
 export const ROLES: Role[] = [
   { label: 'AI Engineer'               },
   { label: 'Telecommunications Engineer'},
   { label: 'AI Mentor'                 },
-  { label: 'Technical Leader'          },
-  { label: 'Future Founder'            },
 ]
 
 export const STATS: Stat[] = [
-  { value: '1',   suffix: '+', label: 'Years in AI'        },
+  { value: '1',   suffix: '+', label: 'Year in AI'        },
   { value: '3',  suffix: '+', label: 'Projects Built'     },
   { value: '30', suffix: '+', label: 'Students Mentored'  },
 ]
@@ -102,8 +99,8 @@ export const IDENTITY_BADGES: IdentityBadge[] = [
 
 export const MISSION_CARD: FloatingCard = {
   id:             'mission',
-  title:          'Mission',
-  body:           '"Building technology that creates impact at scale."',
+  title:          'my goal',
+  body:           '"Building technology that creates real impact."',
   animationDelay: 2.2,
   position:       { right: '2%', top: '18%' },
 }

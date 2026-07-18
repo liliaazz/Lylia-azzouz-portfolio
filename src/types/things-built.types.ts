@@ -1,5 +1,5 @@
 export type CardSize = 'large' | 'medium' | 'small'
-export type CardAccent = 'yellow' | 'blue' | 'green' | 'purple'
+export type CardAccent = 'yellow' | 'blue' | 'green' | 'purple' 
 
 export interface StoryHighlight {
   text: string
