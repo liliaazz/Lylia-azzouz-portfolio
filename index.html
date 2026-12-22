@@ -73,7 +73,9 @@
   .name-word .base { display: inline-block; }
   .w-first { grid-area: first; justify-self: start; color: var(--red); margin-left: -.045em; }
   .w-last { grid-area: last; justify-self: end; color: var(--ink); margin-top: var(--mt, -.2em); margin-right: -.04em; }
-  .lt { display: inline-block; overflow: hidden; vertical-align: top; clip-path: inset(.1em -.3em .12em -.3em); }
+  .lt { display: inline-block; overflow: hidden; vertical-align: top; clip-path: inset(.1em -.3em .12em -.3em); margin-right: calc(var(--k, 0em) + var(--ls, 0em)); }
+  .lt:last-child { margin-right: 0; }
+  .name-word { font-stretch: var(--wdth, 100%); }
   .lt > span { display: inline-block; }
   .js .eh .base .lt > span { transform: translateY(var(--from, 105%)); }
   .w-last { --from: -105%; }
@@ -153,7 +155,7 @@
   }
   @media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
     .eh {
-      grid-template-columns: minmax(0, 430px) minmax(0, 1fr) auto; column-gap: clamp(2rem, 4vw, 4.5rem);
+      grid-template-columns: minmax(0, 500px) minmax(0, 1fr) auto; column-gap: clamp(2rem, 4vw, 4.5rem);
       grid-template-areas: "first first card" "last last last" "intro log log" "social log log";
       grid-template-rows: auto auto 1fr auto; align-content: stretch;
     }
@@ -162,7 +164,17 @@
     .eh-intro { margin-top: calc(1.6rem - var(--below, 0px)); align-self: end; }
     .eh-log { align-self: end; justify-self: end; width: min(100%, 560px); margin-top: calc(1.6rem - var(--below, 0px)); }
     .eh-social { margin-top: 1.5rem; }
-    .eh-desc { max-width: 38ch; }
+    .eh-desc { max-width: 46ch; }
+  }
+  @media (min-width: 1024px) and (min-aspect-ratio: 5/4) and (max-height: 760px) {
+    .eh { padding-top: 76px; padding-bottom: 18px; }
+    .eh-roles { margin-bottom: .5rem; font-size: .85rem; }
+    .eh-head { font-size: 1.3rem; margin-bottom: .8rem; }
+    .eh-rule { margin-bottom: .8rem; }
+    .eh-desc { font-size: .95rem; line-height: 1.5; }
+    .eh-social { margin-top: 1rem; }
+    .sheet { min-height: 170px; padding-top: 1.1rem; }
+    .prompt { margin-top: .7rem; }
   }
 
   /* ---------- opening: the name drawn, then flooded, then opened ---------- */
@@ -645,7 +657,7 @@ function kern(w) {
   const ctx = document.createElement("canvas").getContext("2d"), cs = getComputedStyle(w);
   ctx.font = `900 100px ${cs.fontFamily}`;
   const m = s => ctx.measureText(s).width, t = w.text;
-  w.querySelectorAll(".base .lt").forEach((lt, i) => { if (t[i + 1]) lt.style.marginRight = ((m(t[i] + t[i + 1]) - m(t[i]) - m(t[i + 1])) / 100) + "em"; });
+  w.querySelectorAll(".base .lt").forEach((lt, i) => { if (t[i + 1]) lt.style.setProperty("--k", ((m(t[i] + t[i + 1]) - m(t[i]) - m(t[i + 1])) / 100) + "em"); });
   const ink = w.querySelector(".ink");
   ink.innerHTML = w.querySelector(".base").innerHTML;
 }
@@ -661,39 +673,76 @@ function metrics() {
   const half = (1 - asc - desc) / 2;
   M = { cap, top: half + asc - cap, bottom: 1 - half - asc };   // em: box top to cap top, baseline to box bottom
 }
+const social = hero.querySelector(".eh-social"), logBox = hero.querySelector(".eh-log");
+function setWord(w, fs, wdth, ls) {
+  w.style.setProperty("--fs", fs.toFixed(1) + "px");
+  w.style.setProperty("--wdth", wdth.toFixed(1) + "%");
+  w.style.setProperty("--ls", ls.toFixed(4) + "em");
+}
 function fitName() {
   if (!M) metrics();
   const cs = getComputedStyle(hero), cw = hero.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
   const wide = wideQ.matches;
-  nameWords.forEach(w => w.style.setProperty("--fs", "100px"));
-  const [w1, w2] = nameWords.map(w => w.querySelector(".base").getBoundingClientRect().width);
+  const widthAt = wdth => nameWords.map(w => { setWord(w, 100, wdth, 0); return w.querySelector(".base").getBoundingClientRect().width; });
+  const [w1, w2] = widthAt(100);
   let f1, f2, cardW = 0;
-  if (wide) {
-    const gap = parseFloat(cs.columnGap) || 48;
-    const baseCard = Math.min(380, Math.max(240, innerWidth * .25));
-    f1 = (cw - baseCard - gap) / w1 * 100;
-    f2 = cw * .92 / w2 * 100;
-    // the name may fill most of the screen; the intro starts just under it
-    const room = Math.max(260, innerHeight - 250);
-    const k = Math.min(1, room / ((f1 + f2) * M.cap + f1 * .1));
-    f1 *= k; f2 *= k;
-    // if the name had to shrink, the photo grows into the space it left, so there is no hole
-    const frameGuess = M.cap * f1 + f1 * .1 - 40;
-    cardW = Math.max(baseCard, Math.min(cw - gap - w1 * f1 / 100, frameGuess * 2.1));
-  } else {
+  if (!wide) {
     f1 = cw * .84 / w1 * 100;
     f2 = cw * 1.02 / w2 * 100;
+    setWord(nameWords[0], f1, 100, 0); setWord(nameWords[1], f2, 100, 0);
+  } else {
+    const [s1, s2] = widthAt(150);
+    const gap = parseFloat(cs.columnGap) || 48;
+    const baseCard = Math.min(380, Math.max(240, innerWidth * .25));
+    hero.style.setProperty("--cardW", baseCard + "px");
+    const T1 = cw - baseCard - gap, T2 = cw * .92;
+    f1 = T1 / w1 * 100; f2 = T2 / w2 * 100;
+    // set the name at full width first, then see how far the brief and the log fall below the screen
+    const place = () => {
+      setWord(nameWords[0], f1, 100, 0); setWord(nameWords[1], f2, 100, 0);
+      applyGaps(f1, f2);
+      const top = hero.getBoundingClientRect().top;
+      const bottom = Math.max(social.getBoundingClientRect().bottom, logBox.getBoundingClientRect().bottom) - top + parseFloat(cs.paddingBottom);
+      return bottom - innerHeight;
+    };
+    for (let i = 0; i < 2; i++) {
+      const excess = place();
+      if (excess <= 1) break;
+      const nameH = (f1 + f2) * M.cap + f1 * .1;
+      // never let the name drop below about a third of the screen height
+      const floor = innerHeight * .34 / ((f1 + f2) * M.cap + f1 * .1);
+      const k = Math.min(1, Math.max(floor, (nameH - excess) / nameH));
+      f1 *= k; f2 *= k;
+    }
+    // a smaller name keeps its height but stretches sideways to fill the line again
+    const stretch = (w, f, base, wide150, T) => {
+      const need = T / (base * f / 100);
+      const per = wide150 / base - 1;
+      const wdth = Math.min(150, 100 + (need - 1) / per * 50);
+      const got = base * f / 100 * (1 + (wdth - 100) / 50 * per);
+      const ls = Math.min(.1, Math.max(0, (T - got) / (w.text.length - 1) / f));
+      setWord(w, f, wdth, ls);
+      return got + ls * f * (w.text.length - 1);
+    };
+    const got1 = stretch(nameWords[0], f1, w1, s1, T1);
+    stretch(nameWords[1], f2, w2, s2, T2);
+    applyGaps(f1, f2);
+    // anything still left on the first line goes to the photo, so there is never a hole
+    const frameH = M.cap * f1 + f1 * .1 - card.querySelector(".eh-cap").offsetHeight - 16;
+    cardW = Math.max(baseCard, Math.min(cw - gap - got1, frameH * 2.2));
   }
-  const gapPx = f1 * .1;
   if (cardW) hero.style.setProperty("--cardW", cardW.toFixed(0) + "px"); else hero.style.removeProperty("--cardW");
-  nameWords[0].style.setProperty("--fs", f1.toFixed(1) + "px");
-  nameWords[1].style.setProperty("--fs", f2.toFixed(1) + "px");
+  applyGaps(f1, f2);
+}
+function applyGaps(f1, f2) {
+  const gapPx = f1 * .1;
+  hero.style.setProperty("--fs1", f1.toFixed(1) + "px");
   hero.style.setProperty("--mt", (gapPx - M.bottom * f1 - M.top * f2).toFixed(1) + "px");
   hero.style.setProperty("--below", (M.bottom * f2).toFixed(1) + "px");
   hero.style.setProperty("--cardTop", (M.top * f1).toFixed(1) + "px");
   // the photo fills the height of LYLIA plus the gap, with its caption
   const capH = card.querySelector(".eh-cap").offsetHeight + 10;
-  hero.style.setProperty("--frameH", Math.max(120, M.cap * f1 + gapPx - capH - 6).toFixed(1) + "px");
+  hero.style.setProperty("--frameH", Math.max(110, M.cap * f1 + gapPx - capH - 6).toFixed(1) + "px");
 }
 
 /* ---- card: photos of the work slide past, one every few seconds ---- */
