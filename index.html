@@ -157,7 +157,7 @@
       grid-template-areas: "first first card" "last last last" "intro log log" "social log log";
       grid-template-rows: auto auto 1fr auto; align-content: stretch;
     }
-    .eh-card { width: clamp(240px, 25vw, 360px); margin-top: var(--cardTop, 2rem); align-self: start; }
+    .eh-card { width: var(--cardW, clamp(240px, 25vw, 380px)); margin-top: var(--cardTop, 2rem); align-self: start; }
     .eh-frame { aspect-ratio: auto; height: var(--frameH, 200px); }
     .eh-intro { margin-top: calc(1.6rem - var(--below, 0px)); align-self: end; }
     .eh-log { align-self: end; justify-self: end; width: min(100%, 560px); margin-top: calc(1.6rem - var(--below, 0px)); }
@@ -667,19 +667,25 @@ function fitName() {
   const wide = wideQ.matches;
   nameWords.forEach(w => w.style.setProperty("--fs", "100px"));
   const [w1, w2] = nameWords.map(w => w.querySelector(".base").getBoundingClientRect().width);
-  let f1, f2;
+  let f1, f2, cardW = 0;
   if (wide) {
     const gap = parseFloat(cs.columnGap) || 48;
-    f1 = (cw - card.offsetWidth - gap) / w1 * 100;
-    f2 = cw * .9 / w2 * 100;
-    const room = Math.max(240, innerHeight - 500);           // leave the intro row on the first screen
+    const baseCard = Math.min(380, Math.max(240, innerWidth * .25));
+    f1 = (cw - baseCard - gap) / w1 * 100;
+    f2 = cw * .92 / w2 * 100;
+    // the name may fill most of the screen; the intro starts just under it
+    const room = Math.max(260, innerHeight - 250);
     const k = Math.min(1, room / ((f1 + f2) * M.cap + f1 * .1));
     f1 *= k; f2 *= k;
+    // if the name had to shrink, the photo grows into the space it left, so there is no hole
+    const frameGuess = M.cap * f1 + f1 * .1 - 40;
+    cardW = Math.max(baseCard, Math.min(cw - gap - w1 * f1 / 100, frameGuess * 2.1));
   } else {
     f1 = cw * .84 / w1 * 100;
     f2 = cw * 1.02 / w2 * 100;
   }
   const gapPx = f1 * .1;
+  if (cardW) hero.style.setProperty("--cardW", cardW.toFixed(0) + "px"); else hero.style.removeProperty("--cardW");
   nameWords[0].style.setProperty("--fs", f1.toFixed(1) + "px");
   nameWords[1].style.setProperty("--fs", f2.toFixed(1) + "px");
   hero.style.setProperty("--mt", (gapPx - M.bottom * f1 - M.top * f2).toFixed(1) + "px");
