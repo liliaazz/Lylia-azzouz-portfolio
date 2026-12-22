@@ -1,20 +1,922 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Lylia — AI Engineer, Telecommunications Engineer, and Future Founder building intelligent systems for a connected future." />
-    <title>Lylia AZZOUZ Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lylia Azzouz, telecommunications engineering student</title>
+<meta name="description" content="Lylia Azzouz: telecommunications engineering student at ENSTICP, Algiers. Networks, satellites, machine learning and teaching.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lylia Azzouz, telecommunications engineering student">
+<meta property="og:description" content="Networks, satellites and machine learning. Internships at Algérie Télécom, Algérie Télécom Satellite, Djezzy and Algérie Poste.">
+<meta property="og:url" content="https://lylia-azzouz-portfolio.vercel.app/">
+<meta property="og:image" content="https://lylia-azzouz-portfolio.vercel.app/img/datacenter.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,300..900&family=Hanken+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #FFFFFF;
+    --ink: #000000;
+    --mute: #6B6B6B;
+    --rule: #E2E2E2;
+    --red: #8E1B1F;
+    --red-deep: #6B1317;
+    --ease: cubic-bezier(.2,.7,.1,1);
+    --pad: clamp(1.25rem, 5vw, 5rem);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: "Hanken Grotesk", system-ui, sans-serif;
+    font-size: 1.125rem; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+  ::selection { background: var(--red); color: #fff; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .display { font-family: "Anybody", sans-serif; font-weight: 800; letter-spacing: -.02em; }
+
+  /* ---------- nav ---------- */
+  .nav {
+    position: fixed; inset: 0 0 auto 0; z-index: 10;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.1rem var(--pad);
+    font-size: .95rem; font-weight: 500;
+    transition: background .4s, box-shadow .4s;
+  }
+  .nav.scrolled { background: rgba(255,255,255,.88); backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--rule); }
+  .nav a { text-decoration: none; }
+  .nav .brand { font-family: "Anybody", sans-serif; font-weight: 800; font-variation-settings: "wdth" 110; font-size: 1.05rem; }
+  .nav ul { display: flex; gap: clamp(1rem, 2.5vw, 2.2rem); list-style: none; margin: 0; padding: 0; }
+  .nav ul a { position: relative; }
+  .nav-cv { margin-left: clamp(1rem, 2.5vw, 2.2rem); padding: .45rem .9rem; border: 1.5px solid var(--red); color: var(--red); font-weight: 600; transition: background .25s, color .25s; }
+  .nav-cv:hover { background: var(--red); color: #fff; }
+  .nav > ul { margin-left: auto; }
+  .nav ul a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1.5px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
+  .nav ul a:hover::after { transform: scaleX(1); }
+
+  /* ---------- hero: the name, set big, with an ink spotlight ---------- */
+  .eh {
+    --ease2: cubic-bezier(.16,1,.3,1);
+    position: relative; min-height: 100vh; min-height: 100svh; overflow: clip;
+    padding: clamp(80px, 11vh, 108px) var(--pad) clamp(22px, 4vh, 40px);
+    display: grid; grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "first" "last" "intro" "card" "log" "social";
+    align-content: start;
+  }
+  .name-word { position: relative; font-family: "Anybody", sans-serif; font-weight: 900; text-transform: uppercase; line-height: 1; white-space: nowrap; font-size: var(--fs, 21vw); letter-spacing: .01em; }
+  .name-word .base { display: inline-block; }
+  .w-first { grid-area: first; justify-self: start; color: var(--red); margin-left: -.045em; }
+  .w-last { grid-area: last; justify-self: end; color: var(--ink); margin-top: var(--mt, -.2em); margin-right: -.04em; }
+  .lt { display: inline-block; overflow: hidden; vertical-align: top; clip-path: inset(.1em -.3em .12em -.3em); }
+  .lt > span { display: inline-block; }
+  .js .eh .base .lt > span { transform: translateY(var(--from, 105%)); }
+  .w-last { --from: -105%; }
+  .eh.go .base .lt > span { transform: none; transition: transform 1.05s var(--ease2) var(--d, 0s); }
+  .name-word .ink { position: absolute; left: 0; top: 0; display: none; pointer-events: none; filter: url(#ink-outline); }
+  .eh.spot .name-word .ink { display: inline-block; }
+  .eh.spot .name-word .base {
+    -webkit-mask-image: radial-gradient(circle var(--sr, 0px) at var(--sx, 0px) var(--sy, 0px), transparent calc(var(--sr, 0px) - 1px), #000 calc(var(--sr, 0px) + 1px));
+            mask-image: radial-gradient(circle var(--sr, 0px) at var(--sx, 0px) var(--sy, 0px), transparent calc(var(--sr, 0px) - 1px), #000 calc(var(--sr, 0px) + 1px));
+  }
+  .eh.spot .name-word .ink {
+    -webkit-mask-image: radial-gradient(circle var(--sr, 0px) at var(--sx, 0px) var(--sy, 0px), #000 calc(var(--sr, 0px) + 1px), transparent calc(var(--sr, 0px) + 2px));
+            mask-image: radial-gradient(circle var(--sr, 0px) at var(--sx, 0px) var(--sy, 0px), #000 calc(var(--sr, 0px) + 1px), transparent calc(var(--sr, 0px) + 2px));
+  }
+
+  /* things that write themselves in after the name */
+  .js .eh .rise { opacity: 0; transform: translateY(.45em); clip-path: inset(0 0 100% 0); }
+  .eh.go .rise { opacity: 1; transform: none; clip-path: inset(-20% -5% -35% -5%); transition: opacity .9s var(--ease2) var(--d, 0s), transform .9s var(--ease2) var(--d, 0s), clip-path 1s var(--ease2) var(--d, 0s); }
+  .js .eh .fade { opacity: 0; transform: translateY(10px); }
+  .eh.go .fade { opacity: 1; transform: none; transition: opacity .9s var(--ease2) var(--d, 0s), transform .9s var(--ease2) var(--d, 0s); }
+
+  .eh-intro { grid-area: intro; margin-top: 2.25rem; max-width: 30rem; }
+  .eh-roles { margin: 0 0 .9rem; font-size: .9rem; font-weight: 500; display: flex; flex-wrap: wrap; gap: .5em; }
+  .eh-roles i, .eh-social i { font-style: normal; color: var(--red); }
+  .eh-head { margin: 0 0 1.3rem; font-size: clamp(1.45rem, 2.1vw, 1.75rem); font-weight: 500; line-height: 1.14; letter-spacing: -.01em; }
+  .eh-head span { display: block; }
+  .eh-rule { width: 52px; height: 2px; margin: 0 0 1.3rem; border: 0; background: var(--red); transform-origin: left; }
+  .js .eh .eh-rule { transform: scaleX(0); }
+  .eh.go .eh-rule { transform: none; transition: transform .9s var(--ease2) var(--d, 0s); }
+  .eh-desc { margin: 0; color: var(--mute); font-weight: 300; font-size: 1.02rem; line-height: 1.6; max-width: 34ch; }
+
+  .eh-card { grid-area: card; margin-top: 2.5rem; width: 100%; max-width: 460px; }
+  .eh-frame { position: relative; display: block; aspect-ratio: 3 / 2; overflow: hidden; background: #EFEFEF; transform: perspective(900px) rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg)); transition: transform .5s var(--ease2); }
+  .js .eh .eh-frame { clip-path: inset(0 0 100% 0); }
+  .eh.go .eh-frame { clip-path: inset(0); transition: clip-path 1.05s var(--ease2) var(--d, 0s), transform .5s var(--ease2); }
+  .slide { position: absolute; inset: 0; transform: translateX(100%); }
+  .slide img { width: 100%; height: 100%; object-fit: cover; }
+  .slide.cur { transform: none; }
+  .slide.out { transform: translateX(-100%); }
+  .slide.anim { transition: transform .9s cubic-bezier(.65,0,.35,1); }
+  .eh-cap { display: flex; align-items: center; gap: .75rem; margin-top: .6rem; font-size: .92rem; }
+  .eh-cap b { font-weight: 500; margin-right: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .eh-cap span { color: var(--mute); font-size: .85rem; white-space: nowrap; }
+  .eh-cap .swap { transition: opacity .35s, transform .35s; }
+  .eh-cap .swap.hide { opacity: 0; transform: translateY(6px); }
+  .eh-arrow { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--red); color: #fff; text-decoration: none; transition: background .25s, transform .3s var(--ease2); }
+  .eh-arrow:hover { background: var(--red-deep); transform: rotate(45deg); }
+  .eh-arrow svg { width: 13px; height: 13px; }
+
+  .eh-log { grid-area: log; margin-top: 2.5rem; position: relative; }
+  .sheet { position: relative; display: flex; flex-direction: column; min-height: 200px; padding: 1.4rem 1.5rem 1.1rem; background: #F5F5F4; box-shadow: 0 18px 40px -20px rgba(0,0,0,.4); transform: rotate(-1deg); transition: opacity .6s var(--ease2), transform .6s var(--ease2); }
+  .sheet.leave { opacity: 0; transform: translateY(30px) scale(.95) rotate(-1deg); }
+  .sheet.enter { opacity: 0; transform: translateY(26px) rotate(-1deg); transition: none; }
+  .sheet-top { margin: 0; padding-right: 80px; color: var(--mute); font-size: .8rem; font-weight: 500; }
+  .stamp { position: absolute; top: .9rem; right: 1rem; display: grid; place-items: center; width: 64px; height: 64px; border: 2px solid var(--red); border-radius: 50%; color: var(--red); font: 700 .8rem/1 "Anybody", sans-serif; letter-spacing: .08em; transform: rotate(12deg); opacity: .3; transition: transform .45s var(--ease2), background-color .3s, color .3s, opacity .4s; }
+  .stamp.ready { opacity: 1; }
+  .stamp.pressed { background: var(--red); color: #fff; transform: rotate(0) scale(.86); }
+  .prompt { margin: 1.1rem 0 .15rem; font: 400 .9rem/1.5 "JetBrains Mono", ui-monospace, monospace; color: var(--red); }
+  .typed { flex: 1; margin: 0; min-height: 3.3em; font: 400 1rem/1.65 "JetBrains Mono", ui-monospace, monospace; white-space: pre-wrap; }
+  .caret { display: inline-block; width: .55em; height: 1.1em; margin-left: 2px; vertical-align: -.2em; background: var(--red); animation: blink 1s steps(2, jump-none) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .sheet-meta { margin: .6rem 0 0; color: var(--mute); font-size: .78rem; font-weight: 500; }
+  .js .eh .eh-log { clip-path: inset(0 0 0 100%); }
+  .eh.go .eh-log { clip-path: inset(-10% -10% -20% -10%); transition: clip-path 1.15s var(--ease2) var(--d, 0s); }
+
+  .eh-social { grid-area: social; display: flex; flex-wrap: wrap; row-gap: .25rem; align-items: center; gap: .6rem; margin: 2rem 0 0; padding: 0; list-style: none; font-size: .95rem; }
+  .eh-social a { text-decoration: none; display: inline-flex; min-height: 40px; align-items: center; background: linear-gradient(currentColor, currentColor) 0 calc(50% + .75em) / 0 1px no-repeat; transition: background-size .45s var(--ease2); }
+  .eh-social a:hover { background-size: 100% 1px; }
+  .eh-social .btn { background: var(--red); min-height: 0; margin-right: 1rem; }
+  .eh-social .btn:hover { background: var(--red-deep); }
+  @media (max-width: 679px) { .eh-card { display: none; } }
+  @media (max-width: 520px) { .eh-social .eh-go { flex-basis: 100%; margin-bottom: .6rem; } }
+
+  @media (min-width: 680px) and (max-width: 1023px), (min-width: 1024px) and (max-aspect-ratio: 5/4) {
+    .eh { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 2.5rem; grid-template-areas: "first first" "last last" "intro card" "log log" "social social"; }
+    .eh-card { align-self: end; }
+  }
+  @media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
+    .eh {
+      grid-template-columns: minmax(0, 430px) minmax(0, 1fr) auto; column-gap: clamp(2rem, 4vw, 4.5rem);
+      grid-template-areas: "first first card" "last last last" "intro log log" "social log log";
+      grid-template-rows: auto auto 1fr auto; align-content: stretch;
+    }
+    .eh-card { width: clamp(240px, 25vw, 360px); margin-top: var(--cardTop, 2rem); align-self: start; }
+    .eh-frame { aspect-ratio: auto; height: var(--frameH, 200px); }
+    .eh-intro { margin-top: calc(1.6rem - var(--below, 0px)); align-self: end; }
+    .eh-log { align-self: end; justify-self: end; width: min(100%, 560px); margin-top: calc(1.6rem - var(--below, 0px)); }
+    .eh-social { margin-top: 1.5rem; }
+    .eh-desc { max-width: 38ch; }
+  }
+
+  /* ---------- opening: the name drawn, then flooded, then opened ---------- */
+  .splash { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; background: #000; cursor: pointer; }
+  .splash[hidden] { display: none; }
+  .splash p { position: absolute; top: 1.5rem; left: var(--pad); margin: 0; color: rgba(255,255,255,.7); font-size: .9rem; display: flex; gap: .5em; opacity: 0; transition: opacity .8s .2s; }
+  .splash p i { font-style: normal; color: #D8484D; }
+  .splash.on p { opacity: 1; }
+  .splash svg { width: min(88vw, 130vh); height: auto; overflow: visible; font-family: "Anybody", sans-serif; font-weight: 900; }
+
+  .btn {
+    display: inline-block; padding: .85rem 1.4rem; border: 1.5px solid var(--ink);
+    text-decoration: none; font-weight: 600; font-size: 1rem;
+    transition: background .25s, color .25s, border-color .25s;
+  }
+  .btn--solid { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn--solid:hover { background: var(--red-deep); border-color: var(--red-deep); }
+  .btn:not(.btn--solid) { background: rgba(255,255,255,.9); }
+  .btn:not(.btn--solid):hover { background: var(--ink); color: var(--paper); }
+  .progress { position: fixed; top: 0; left: 0; z-index: 11; width: 100%; height: 2px; background: var(--red); transform-origin: left; transform: scaleX(0); }
+
+  /* ---------- intro ---------- */
+  .intro { padding: 22vh var(--pad) 12vh; }
+  .glance { padding: 0 var(--pad) 8rem; }
+  .glance dl { margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2rem; border-top: 1.5px solid var(--ink); padding-top: 1.25rem; }
+  .glance dt { font-size: .9rem; color: var(--mute); margin-bottom: .35rem; }
+  .glance dd { margin: 0; font-weight: 500; line-height: 1.4; }
+  .intro p {
+    margin: 0; max-width: 24ch;
+    font-family: "Anybody", sans-serif; font-weight: 600; font-variation-settings: "wdth" 88;
+    font-size: clamp(2rem, 4.6vw, 4.2rem); line-height: 1.08; letter-spacing: -.015em;
+  }
+  .intro .w { opacity: .14; transition: opacity .25s linear; }
+  .intro .w.on { opacity: 1; }
+  .intro .w.cur { color: var(--red); }
+
+  /* ---------- section headings: the width of the type opens up as you arrive ---------- */
+  .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 2rem; padding: 0 var(--pad); margin-bottom: 4rem; border-top: 1.5px solid var(--ink); padding-top: 1.25rem; position: relative; }
+  .sec-head::before { content: ""; position: absolute; top: -3px; left: var(--pad); width: 4.5rem; height: 4.5px; background: var(--red); }
+  .sec-head h2 { margin: 0; font-size: clamp(3.2rem, 9vw, 8.5rem); line-height: .9; font-variation-settings: "wdth" var(--wd, 60); }
+  .sec-head p { margin: 0; color: var(--mute); max-width: 28ch; text-align: right; font-size: 1rem; }
+
+  /* ---------- experience ---------- */
+  .work { padding: 6rem 0 8rem; }
+  .work-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 6rem); padding: 0 var(--pad); }
+  .jobs { list-style: none; margin: 0; padding: 0; }
+  .job { min-height: 78vh; padding: 2rem 0 4rem; border-top: 1px solid var(--rule); transition: opacity .5s var(--ease); }
+  .job:first-child { border-top: 0; padding-top: 0; }
+  .jobs.live .job:not(.active) { opacity: .4; }
+  .job.active { border-top-color: var(--red); }
+  .job.active .job-when { color: var(--red); }
+  .job-when { margin: 0 0 .75rem; font-size: .95rem; color: var(--mute); font-variant-numeric: tabular-nums; }
+  .job h3 { margin: 0 0 .35rem; font-family: "Anybody", sans-serif; font-weight: 700; font-variation-settings: "wdth" 90; font-size: clamp(1.6rem, 2.6vw, 2.3rem); line-height: 1.1; letter-spacing: -.01em; }
+  .job-org { margin: 0 0 1.25rem; font-weight: 500; }
+  .job ul { margin: 0 0 1.25rem; padding-left: 1.1rem; max-width: 52ch; }
+  .job li + li { margin-top: .35rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0 !important; margin: 0; }
+  .tags li { margin: 0 !important; font-size: .85rem; padding: .2rem .6rem; border: 1px solid var(--rule); border-radius: 999px; }
+  .job-inline { display: none; }
+
+  .media-col { position: relative; }
+  .media-frame { position: sticky; top: 18vh; height: min(62vh, 580px); width: min(100%, 460px); margin-left: auto; overflow: hidden; background: #F1F1F1; }
+  .media {
+    position: absolute; inset: 0; margin: 0;
+    opacity: 0; transform: scale(1.06); filter: blur(12px);
+    transition: opacity 1.2s var(--ease), transform 2s var(--ease), filter 1.2s var(--ease);
+  }
+  .media.shown { opacity: 1; transform: none; filter: none; }
+  .media img { width: 100%; height: 100%; object-fit: cover; }
+  .media figcaption {
+    position: absolute; left: 0; bottom: 0; padding: .6rem .9rem;
+    background: var(--paper); border-left: 2px solid var(--red); font-size: .85rem; max-width: 80%;
+  }
+  .media .inset { position: absolute; right: .75rem; top: .75rem; width: 50%; border: 5px solid var(--paper); box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+  .media .inset img { height: auto; aspect-ratio: 3 / 2; }
+
+  .typecard { background: var(--ink); color: var(--paper); display: flex; flex-direction: column; justify-content: space-between; padding: 2rem; overflow: hidden; }
+  .typecard .big { font-family: "Anybody", sans-serif; font-weight: 900; font-size: clamp(2.8rem, 5vw, 5.4rem); line-height: .88; font-variation-settings: "wdth" 60; transition: font-variation-settings 1.4s var(--ease); position: relative; z-index: 1; }
+  .media.shown .big { font-variation-settings: "wdth" 112; }
+  .typecard .big--name { font-size: clamp(2.3rem, 3.9vw, 4rem); line-height: .92; }
+  .media.shown .big--name { font-variation-settings: "wdth" 96; }
+  .typecard p { margin: 0; max-width: 30ch; color: #BDBDBD; position: relative; z-index: 1; font-size: 1rem; }
+  .typecard svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .5; }
+  .typecard svg path, .typecard svg circle, .typecard svg line { stroke: #fff; fill: none; stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .pulse { animation: pulse 3s linear infinite; transform-origin: center; transform-box: fill-box; }
+  .pulse:nth-child(2) { animation-delay: 1s; } .pulse:nth-child(3) { animation-delay: 2s; }
+  @keyframes pulse { from { opacity: 1; transform: scale(.2); } to { opacity: 0; transform: scale(1.6); } }
+  .flow { stroke-dasharray: 4 10; animation: flow 1.6s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -28; } }
+
+  /* ---------- teaching: sideways gallery ---------- */
+  .teach { position: relative; }
+  .teach-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; align-items: center; }
+  .teach-track { display: flex; gap: clamp(1.5rem, 3vw, 3rem); padding: 0 var(--pad); align-items: flex-end; will-change: transform; }
+  .teach-intro { flex: 0 0 min(34rem, 82vw); align-self: center; }
+  .teach-intro h2 { margin: 0 0 1.5rem; font-size: clamp(3rem, 7vw, 6.5rem); line-height: .9; font-variation-settings: "wdth" var(--wd, 60); }
+  .teach-intro > p { margin: 0 0 1.75rem; max-width: 40ch; }
+  .roles { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule); }
+  .roles li { padding: .7rem 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 1fr auto; gap: 1rem; font-size: 1rem; }
+  .roles strong { font-weight: 600; }
+  .roles span { color: var(--mute); text-align: right; }
+  .shot { flex: 0 0 auto; margin: 0; }
+  .shot .ph { height: 64vh; overflow: hidden; }
+  .shot img { height: 100%; width: auto; transition: transform 1.2s var(--ease); }
+  .shot figcaption { margin-top: .75rem; font-size: .95rem; max-width: 40ch; }
+  .shot figcaption b { font-weight: 600; display: block; }
+  .shot figcaption span { color: var(--mute); }
+  .shot--tall .ph { height: 72vh; }
+  .shot--low { align-self: center; }
+
+  .reveal { opacity: 0; transform: translateY(32px); transition: opacity 1.2s var(--ease), transform 1.4s var(--ease); }
+  .reveal img { transform: scale(1.08); transition: transform 2s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+  .reveal.in img { transform: none; }
+
+  /* ---------- skills ---------- */
+  .skills { padding: 10rem 0 6rem; }
+  .skill-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem; padding: 0 var(--pad); }
+  .skill-grid h3 { margin: 0 0 1rem; font-size: 1rem; font-weight: 600; padding-bottom: .6rem; border-bottom: 1.5px solid var(--ink); }
+  .skill-grid ul { list-style: none; margin: 0; padding: 0; }
+  .skill-grid li { padding: .3rem 0; }
+  .skill-grid li small { color: var(--mute); font-size: .9rem; }
+  .edu { margin: 4rem var(--pad) 0; padding-top: 1.5rem; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; }
+  .edu h3 { margin: 0; font-size: 1rem; font-weight: 600; }
+  .edu p { margin: 0; max-width: 60ch; }
+  .edu + .edu { margin-top: 2rem; }
+  .training { list-style: none; margin: 0; padding: 0; }
+  .training li { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: .55rem 0; border-bottom: 1px solid var(--rule); }
+  .training li:first-child { padding-top: 0; }
+  .training span { color: var(--mute); font-size: .95rem; }
+
+  /* ---------- contact ---------- */
+  .contact { background: var(--red); color: var(--paper); padding: 9rem var(--pad) 3rem; margin-top: 6rem; }
+  .contact h2 { margin: 0 0 2.5rem; font-size: clamp(3rem, 8.4vw, 8.5rem); line-height: .9; max-width: 9ch; font-variation-settings: "wdth" min(var(--wd, 60), 100); }
+  .contact > p { max-width: 44ch; margin: 0 0 3rem; color: #F2D9DA; }
+  .mail { font-family: "Anybody", sans-serif; font-weight: 600; font-variation-settings: "wdth" 80; font-size: clamp(1.6rem, 4.4vw, 3.6rem); text-decoration: none; border-bottom: 2px solid #fff; padding-bottom: .15rem; word-break: break-all; }
+  .mail:hover { border-bottom-color: transparent; }
+  .links { display: flex; gap: 2rem; flex-wrap: wrap; list-style: none; padding: 0; margin: 3.5rem 0 0; font-weight: 500; }
+  .links a { text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.4); }
+  .links a:hover { border-bottom-color: #fff; }
+  .foot { margin-top: 7rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; color: rgba(255,255,255,.65); font-size: .9rem; }
+  .contact a:focus-visible { outline-color: #fff; }
+
+  /* ---------- small screens ---------- */
+  @media (max-width: 900px) {
+    .nav ul { display: none; }
+    .nav { background: rgba(255,255,255,.92); backdrop-filter: blur(10px); }
+    .work-grid { grid-template-columns: 1fr; }
+    .media-col { display: none; }
+    .job { min-height: 0; }
+    .jobs.live .job:not(.active) { opacity: 1; }
+    .job-inline { display: block; margin: 0 0 1.5rem; }
+    .job-inline img { width: 100%; max-height: 300px; aspect-ratio: 4 / 3; object-fit: cover; }
+    .sec-head { flex-direction: column; gap: .75rem; margin-bottom: 2.5rem; }
+    .sec-head p { text-align: left; }
+    .teach-sticky { position: static; height: auto; display: block; padding: 4rem 0; }
+    .teach-track { flex-direction: column; transform: none !important; align-items: stretch; gap: 2.5rem; }
+    .teach-intro { flex: none; align-self: stretch; }
+    .shot, .shot--low { align-self: stretch; }
+    .shot .ph, .shot--tall .ph { height: auto; }
+    .shot img { width: 100%; height: auto; }
+    .roles li { grid-template-columns: 1fr; gap: .1rem; }
+    .roles span { text-align: left; }
+    .skill-grid { grid-template-columns: 1fr 1fr; }
+    .glance dl { grid-template-columns: 1fr 1fr; }
+    .glance { padding-bottom: 5rem; }
+    .edu { grid-template-columns: 1fr; gap: .5rem; }
+  }
+  @media (max-width: 520px) { .skill-grid, .glance dl { grid-template-columns: 1fr; } .glance dl { gap: 1.1rem; } .nav-cv { padding: .35rem .7rem; font-size: .9rem; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .splash { display: none !important; }
+    .reveal, .reveal img { opacity: 1; transform: none; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .intro .w { opacity: 1; }
+  }
+</style>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<nav class="nav" id="nav" aria-label="Main">
+  <a class="brand" href="#top">Lylia Azzouz</a>
+  <ul>
+    <li><a href="#work">Experience</a></li>
+    <li><a href="#teaching">Teaching</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cv" href="lylia-cv.pdf" download>Download CV</a>
+</nav>
+
+<main id="top">
+  <section class="eh" id="hero" aria-label="Introduction">
+    <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+      <filter id="ink-outline"><feMorphology in="SourceAlpha" operator="erode" radius="2" result="inside"/><feComposite in="SourceGraphic" in2="inside" operator="out"/></filter>
+    </svg>
+    <h1 class="sr-only">Lylia Azzouz</h1>
+    <div class="name-word w-first" data-delay=".1" aria-hidden="true"><span class="base">Lylia</span><span class="ink"></span></div>
+    <div class="name-word w-last" data-delay=".25" data-reverse="1" aria-hidden="true"><span class="base">Azzouz</span><span class="ink"></span></div>
+
+    <figure class="eh-card" id="ehCard">
+      <a class="eh-frame" href="#work" aria-label="See my experience" style="--d:.6s">
+        <div class="slide"><img src="img/datacenter.jpg" alt="Lylia in front of server racks in Djezzy's data center"></div>
+        <div class="slide"><img src="img/forsatic.jpg" alt="Lylia at the Forsatic datathon" loading="lazy"></div>
+        <div class="slide"><img src="img/robotics.jpg" alt="Lylia teaching a robotics session" loading="lazy"></div>
+        <div class="slide"><img src="img/world-learning.jpg" alt="The World Learning Algeria STEAM mentoring cohort" loading="lazy"></div>
+        <div class="slide"><img src="img/workshop.jpg" alt="Lylia running a hands-on workshop" loading="lazy"></div>
+        <div class="slide"><img src="img/graduation.jpg" alt="Graduation day of the Data Science Immersion Program" loading="lazy"></div>
+      </a>
+      <figcaption class="eh-cap fade" style="--d:1.05s">
+        <b class="swap" id="capTitle">Djezzy data center</b>
+        <span class="swap" id="capSub">Data science program</span>
+        <a class="eh-arrow" href="#work" aria-label="Go to experience"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </figcaption>
+    </figure>
+
+    <div class="eh-intro">
+      <p class="eh-roles rise" style="--d:.8s"><span>Networks</span><i aria-hidden="true">/</i><span>Satellites</span><i aria-hidden="true">/</i><span>Machine learning</span></p>
+      <p class="eh-head"><span class="rise" style="--d:.9s">Telecom engineer</span><span class="rise" style="--d:.99s">in the making,</span><span class="rise" style="--d:1.08s">based in Algiers.</span></p>
+      <hr class="eh-rule" style="--d:1.25s">
+      <p class="eh-desc fade" style="--d:1.35s">Fourth year at ENSTICP. I work on networks, satellites and the machine learning that runs on top of them, and I teach what I learn.</p>
+    </div>
+
+    <section class="eh-log" aria-label="Field log" style="--d:.7s">
+      <ul class="sr-only">
+        <li>Configured VLANs and ACLs on Cisco equipment at Algérie Télécom.</li>
+        <li>Studied how IP runs over a VSAT satellite link at Algérie Télécom Satellite.</li>
+        <li>Trained XGBoost and DziriBERT on 15,000 comments at the Forsatic datathon.</li>
+        <li>Explored AI agents for SNOC support emails with Djezzy and Majesteye.</li>
+        <li>Mentored 30+ students through their first AI projects at AI Forge.</li>
+      </ul>
+      <div class="sheet" id="sheet" aria-hidden="true">
+        <p class="sheet-top">Field log</p>
+        <span class="stamp" id="stamp">ACK</span>
+        <p class="prompt">lylia@algiers:~$</p>
+        <p class="typed"><span id="typed"></span><span class="caret" id="caret"></span></p>
+        <p class="sheet-meta" id="logMeta">Entry 01 / 05</p>
+      </div>
+    </section>
+
+    <ul class="eh-social" aria-label="Links">
+      <li class="fade eh-go" style="--d:1.45s"><a class="btn btn--solid" href="#work">See my experience</a></li>
+      <li class="fade" style="--d:1.55s"><a href="https://www.linkedin.com/in/lylia-azzouz" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li class="fade" aria-hidden="true" style="--d:1.6s"><i>/</i></li>
+      <li class="fade" style="--d:1.65s"><a href="https://github.com/liliaazz" target="_blank" rel="noopener">GitHub</a></li>
+      <li class="fade" aria-hidden="true" style="--d:1.7s"><i>/</i></li>
+      <li class="fade" style="--d:1.75s"><a href="mailto:azzouzlylia05@gmail.com">Email</a></li>
+    </ul>
+  </section>
+
+  <div class="splash" id="splash" hidden aria-hidden="true">
+    <p><span>Networks</span><i>/</i><span>Satellites</span><i>/</i><span>Machine learning</span></p>
+    <svg viewBox="0 20 1000 420">
+      <defs>
+        <clipPath id="spWipe"><rect id="spWipeRect" x="0" y="0" width="0" height="460"/></clipPath>
+        <clipPath id="spFlood"><circle id="spFloodC" cx="-260" cy="230" r="70"/></clipPath>
+      </defs>
+      <g clip-path="url(#spWipe)" filter="url(#ink-outline)" text-anchor="middle">
+        <text class="sp1" x="500" y="255" font-size="300" fill="#D8484D">LYLIA</text>
+        <text class="sp2" x="500" y="424" font-size="196" fill="#fff">AZZOUZ</text>
+      </g>
+      <g clip-path="url(#spFlood)" text-anchor="middle">
+        <text class="sp1" x="500" y="255" font-size="300" fill="#D8484D">LYLIA</text>
+        <text class="sp2" x="500" y="424" font-size="196" fill="#fff">AZZOUZ</text>
+      </g>
+    </svg>
+  </div>
+
+  <section class="intro" aria-label="About">
+    <p id="intro">Fourth year of telecom engineering. I've configured VLANs at Algérie Télécom, studied VSAT ground stations, trained models on 15,000 Algerian comments, and taught AI to students who now teach it too.</p>
+  </section>
+
+  <section class="glance" aria-label="At a glance">
+    <dl>
+      <div><dt>Studying</dt><dd>Telecommunications engineering, 4th year at ENSTICP</dd></div>
+      <div><dt>Experience with</dt><dd>Algérie Télécom, Algérie Télécom Satellite, Djezzy, Algérie Poste</dd></div>
+      <div><dt>Training</dt><dd>CCNA in progress, plus HCIA-Datacom and Red Hat SA I courses</dd></div>
+      <div><dt>Mentoring</dt><dd>30+ students at AI Forge</dd></div>
+      <div><dt>Languages</dt><dd>Arabic, French, English</dd></div>
+    </dl>
+  </section>
+
+  <section class="work" id="work">
+    <header class="sec-head">
+      <h2 class="display stretch">Experience</h2>
+      <p>Internships, programs and the projects I'm proudest of, newest first.</p>
+    </header>
+    <div class="work-grid">
+      <ol class="jobs" id="jobs">
+        <li class="job" data-media="poste">
+          <p class="job-when">June 2026 to now</p>
+          <h3>Audit management platform for ISO certification</h3>
+          <p class="job-org">Algérie Poste</p>
+          <ul>
+            <li>Redesigned the platform's UI in Figma, making dashboards easier to use and executive data easier to read.</li>
+            <li>Built frontend and backend features for the ISO certification workflow.</li>
+            <li>Integrated AI features to speed up audits and support analysis and decisions.</li>
+          </ul>
+          <ul class="tags"><li>Figma</li><li>React</li><li>Backend</li><li>AI</li></ul>
+        </li>
+        <li class="job" data-media="djezzy">
+          <p class="job-when">June to August 2026</p>
+          <h3>AI agent for automated SNOC support emails</h3>
+          <p class="job-org">Djezzy × Majesteye, Data Science Immersion Program</p>
+          <figure class="job-inline"><img src="img/datacenter.jpg" alt="Lylia wearing ear defenders in front of server racks in a data center" loading="lazy"></figure>
+          <ul>
+            <li>Explored AI agents, large language models and workflow automation for enterprise support.</li>
+            <li>Assessed data quality and designed dashboards to monitor data integrity, operational KPIs and business insights.</li>
+            <li>Completed the program and graduated with the cohort.</li>
+          </ul>
+          <ul class="tags"><li>Python</li><li>LLMs</li><li>AI agents</li><li>SQL</li><li>Scala</li></ul>
+        </li>
+        <li class="job" data-media="forsatic">
+          <p class="job-when">December 2025</p>
+          <h3>Forsatic datathon</h3>
+          <p class="job-org">Algérie Télécom</p>
+          <figure class="job-inline"><img src="img/forsatic.jpg" alt="Lylia at the Forsatic hackathon backdrop with her participant badge" loading="lazy"></figure>
+          <ul>
+            <li>Processed more than 15,000 customer comments in Arabic, French and English.</li>
+            <li>Cleaned the dataset so it was consistent and usable for classification.</li>
+            <li>Trained models with XGBoost and DziriBERT, a language model built for Algerian Arabic.</li>
+          </ul>
+          <ul class="tags"><li>NLP</li><li>XGBoost</li><li>DziriBERT</li><li>Pandas</li></ul>
+        </li>
+        <li class="job" data-media="vsat">
+          <p class="job-when">January 2025</p>
+          <h3>Satellite communications intern</h3>
+          <p class="job-org">Algérie Télécom Satellite</p>
+          <ul>
+            <li>Analyzed the architecture of a VSAT ground station and how IP runs over satellite links.</li>
+            <li>Observed and documented real satellite network infrastructure in operation.</li>
+          </ul>
+          <ul class="tags"><li>VSAT</li><li>IP over satellite</li></ul>
+        </li>
+        <li class="job" data-media="vlan">
+          <p class="job-when">January 2024</p>
+          <h3>Network infrastructure intern</h3>
+          <p class="job-org">Algérie Télécom</p>
+          <ul>
+            <li>Configured VLANs and ACLs on Cisco equipment.</li>
+            <li>Practiced network troubleshooting and topology analysis.</li>
+          </ul>
+          <ul class="tags"><li>Cisco</li><li>VLAN</li><li>ACL</li><li>Routing and switching</li></ul>
+        </li>
+      </ol>
+
+      <div class="media-col" aria-hidden="true">
+        <div class="media-frame">
+          <figure class="media typecard" data-id="poste">
+            <svg viewBox="0 0 400 500" preserveAspectRatio="none">
+              <line class="flow" x1="0" y1="380" x2="400" y2="380"/><line class="flow" x1="0" y1="410" x2="400" y2="410"/><line class="flow" x1="0" y1="440" x2="400" y2="440"/>
+            </svg>
+            <div class="big">ISO<br>audit</div>
+            <p>A platform that takes an organization through ISO certification, from design in Figma to AI-assisted analysis.</p>
+          </figure>
+          <figure class="media" data-id="djezzy">
+            <img src="img/datacenter.jpg" alt="">
+            <div class="inset"><img src="img/graduation.jpg" alt=""></div>
+            <figcaption>In Djezzy's data center, and graduating from the Data Science Immersion Program</figcaption>
+          </figure>
+          <figure class="media" data-id="forsatic">
+            <img src="img/forsatic.jpg" alt="">
+            <figcaption>Forsatic hackathon, Algérie Télécom</figcaption>
+          </figure>
+          <figure class="media typecard" data-id="vsat">
+            <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+              <g transform="translate(300 120)"><circle class="pulse" r="90"/><circle class="pulse" r="90"/><circle class="pulse" r="90"/></g>
+            </svg>
+            <div class="big big--name">Algérie<br>Télécom<br>Satellite</div>
+            <p>Ground station architecture and IP traffic over a geostationary link, about 36,000 km up.</p>
+          </figure>
+          <figure class="media typecard" data-id="vlan">
+            <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+              <line class="flow" x1="200" y1="110" x2="90" y2="210"/><line class="flow" x1="200" y1="110" x2="310" y2="210"/><line class="flow" x1="200" y1="110" x2="200" y2="230"/>
+              <line class="flow" x1="90" y1="210" x2="40" y2="290"/><line class="flow" x1="310" y1="210" x2="360" y2="290"/>
+              <circle cx="200" cy="110" r="10"/><circle cx="90" cy="210" r="7"/><circle cx="310" cy="210" r="7"/><circle cx="200" cy="230" r="7"/><circle cx="40" cy="290" r="5"/><circle cx="360" cy="290" r="5"/>
+            </svg>
+            <div class="big big--name">Algérie<br>Télécom</div>
+            <p>Cisco switching, access lists and reading a topology to find what's broken.</p>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="teach" id="teaching" aria-label="Teaching and community">
+    <div class="teach-sticky">
+      <div class="teach-track" id="track">
+        <div class="teach-intro">
+          <h2 class="display stretch">Teaching &amp; community</h2>
+          <p>I started at AI Forge as a student and came back as a mentor. Since then, a lot of my time goes into workshops, robotics sessions and hackathons.</p>
+          <ul class="roles">
+            <li><strong>AI Forge</strong><span>Student, then AI mentor and curriculum developer</span></li>
+            <li><strong>World Learning Algeria</strong><span>STEAM mentor</span></li>
+            <li><strong>Future Tech Club</strong><span>Web member, then IT manager</span></li>
+            <li><strong>Hogwarts Hack</strong><span>Co-organizer</span></li>
+            <li><strong>Micro Club</strong><span>AI and web dev teams</span></li>
+          </ul>
+        </div>
+        <figure class="shot shot--tall">
+          <div class="ph"><img src="img/robotics.jpg" alt="Lylia helping a group of children build and test a small robot"></div>
+          <figcaption><b>Robotics session</b><span>Helping kids build and test their first robot.</span></figcaption>
+        </figure>
+        <figure class="shot shot--low">
+          <div class="ph"><img src="img/workshop.jpg" alt="Lylia arranging illustrated cards on a table during a hands-on activity"></div>
+          <figcaption><b>Hands-on activity</b><span>Learning by sorting, matching and explaining.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="ph"><img src="img/world-learning.jpg" alt="A group of students holding certificates in front of a World Learning banner"></div>
+          <figcaption><b>World Learning Algeria</b><span>Certificate day with the cohort.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="skills" id="skills">
+    <header class="sec-head">
+      <h2 class="display stretch">Toolbox</h2>
+      <p>What I use, grouped by where I use it.</p>
+    </header>
+    <div class="skill-grid">
+      <div><h3>Networking and telecom</h3><ul><li>Routing and switching</li><li>VLANs and ACLs</li><li>IP addressing</li><li>Troubleshooting</li><li>VSAT <small>(internship)</small></li><li>Huawei datacom <small>(HCIA course)</small></li><li>Linux administration <small>(Red Hat course)</small></li></ul></div>
+      <div><h3>Data and AI</h3><ul><li>Pandas, NumPy</li><li>Scikit-learn</li><li>XGBoost</li><li>TF-IDF</li><li>DziriBERT</li><li>LLM agents</li></ul></div>
+      <div><h3>Development and design</h3><ul><li>Python</li><li>JavaScript, TypeScript</li><li>React</li><li>SQL</li><li>Figma</li></ul></div>
+      <div><h3>Languages</h3><ul><li>Arabic <small>native</small></li><li>French <small>professional</small></li><li>English <small>professional</small></li></ul></div>
+    </div>
+    <div class="edu">
+      <h3>Education</h3>
+      <p>ENSTICP, telecommunications engineering, 2023 to now. Fourth year, specializing in network and telecom engineering.</p>
+    </div>
+    <div class="edu">
+      <h3>Training</h3>
+      <ul class="training">
+        <li><strong>Cisco CCNA</strong><span>In progress</span></li>
+        <li><strong>Huawei HCIA-Datacom</strong><span>Course completed, exam not taken yet</span></li>
+        <li><strong>Red Hat System Administration I</strong><span>Course completed, exam not taken yet</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2 class="display stretch">Let's work together.</h2>
+    <p>I want to work on large-scale telecom systems and network optimization. I'm also always up for a workshop or a hackathon.</p>
+    <a class="mail" href="mailto:azzouzlylia05@gmail.com">azzouzlylia05@gmail.com</a>
+    <ul class="links">
+      <li><a href="https://www.linkedin.com/in/lylia-azzouz" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/liliaazz" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="lylia-cv.pdf" download>Download CV</a></li>
+    </ul>
+    <div class="foot"><span>© 2026 Lylia Azzouz</span><span>Designed and built in Algiers</span></div>
+  </section>
+</main>
+
+<script type="module">
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const clamp01 = x => Math.max(0, Math.min(1, x));
+const ease = x => 1 - Math.pow(1 - x, 3);
+const outQuint = x => 1 - Math.pow(1 - x, 5);
+const inOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const progressBar = document.getElementById("progress");
+
+/* ================= hero ================= */
+const hero = document.getElementById("hero");
+const wideQ = matchMedia("(min-width: 1024px) and (min-aspect-ratio: 5/4)");
+const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+const nameWords = [...hero.querySelectorAll(".name-word")];
+
+// each letter gets its own mask; the last name drops in from above, right to left
+nameWords.forEach(w => {
+  const base = w.querySelector(".base"), text = base.textContent.trim().toUpperCase();
+  const rev = !!w.dataset.reverse, d0 = +w.dataset.delay;
+  base.innerHTML = [...text].map((c, i) => `<span class="lt"><span style="--d:${(d0 + (rev ? text.length - 1 - i : i) * .055).toFixed(3)}s">${c}</span></span>`).join("");
+  w.text = text;
+});
+
+// splitting drops the font's kerning, so measure each pair once and give it back
+function kern(w) {
+  const ctx = document.createElement("canvas").getContext("2d"), cs = getComputedStyle(w);
+  ctx.font = `900 100px ${cs.fontFamily}`;
+  const m = s => ctx.measureText(s).width, t = w.text;
+  w.querySelectorAll(".base .lt").forEach((lt, i) => { if (t[i + 1]) lt.style.marginRight = ((m(t[i] + t[i + 1]) - m(t[i]) - m(t[i + 1])) / 100) + "em"; });
+  const ink = w.querySelector(".ink");
+  ink.innerHTML = w.querySelector(".base").innerHTML;
+}
+
+// size the two words to the width they have, and set them tight on their caps
+const card = document.getElementById("ehCard");
+let M = null;
+function metrics() {
+  const ctx = document.createElement("canvas").getContext("2d");
+  ctx.font = `900 100px ${getComputedStyle(nameWords[0]).fontFamily}`;
+  const a = ctx.measureText("LYLIA AZZOUZ");
+  const asc = a.fontBoundingBoxAscent / 100, desc = a.fontBoundingBoxDescent / 100, cap = a.actualBoundingBoxAscent / 100;
+  const half = (1 - asc - desc) / 2;
+  M = { cap, top: half + asc - cap, bottom: 1 - half - asc };   // em: box top to cap top, baseline to box bottom
+}
+function fitName() {
+  if (!M) metrics();
+  const cs = getComputedStyle(hero), cw = hero.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const wide = wideQ.matches;
+  nameWords.forEach(w => w.style.setProperty("--fs", "100px"));
+  const [w1, w2] = nameWords.map(w => w.querySelector(".base").getBoundingClientRect().width);
+  let f1, f2;
+  if (wide) {
+    const gap = parseFloat(cs.columnGap) || 48;
+    f1 = (cw - card.offsetWidth - gap) / w1 * 100;
+    f2 = cw * .9 / w2 * 100;
+    const room = Math.max(240, innerHeight - 500);           // leave the intro row on the first screen
+    const k = Math.min(1, room / ((f1 + f2) * M.cap + f1 * .1));
+    f1 *= k; f2 *= k;
+  } else {
+    f1 = cw * .84 / w1 * 100;
+    f2 = cw * 1.02 / w2 * 100;
+  }
+  const gapPx = f1 * .1;
+  nameWords[0].style.setProperty("--fs", f1.toFixed(1) + "px");
+  nameWords[1].style.setProperty("--fs", f2.toFixed(1) + "px");
+  hero.style.setProperty("--mt", (gapPx - M.bottom * f1 - M.top * f2).toFixed(1) + "px");
+  hero.style.setProperty("--below", (M.bottom * f2).toFixed(1) + "px");
+  hero.style.setProperty("--cardTop", (M.top * f1).toFixed(1) + "px");
+  // the photo fills the height of LYLIA plus the gap, with its caption
+  const capH = card.querySelector(".eh-cap").offsetHeight + 10;
+  hero.style.setProperty("--frameH", Math.max(120, M.cap * f1 + gapPx - capH - 6).toFixed(1) + "px");
+}
+
+/* ---- card: photos of the work slide past, one every few seconds ---- */
+const CAPS = [
+  ["Djezzy data center", "Data science program"],
+  ["Forsatic datathon", "Algérie Télécom"],
+  ["Robotics session", "Teaching"],
+  ["World Learning Algeria", "STEAM mentoring"],
+  ["Hands-on workshop", "Teaching"],
+  ["Graduation day", "Data science program"],
+];
+const slides = [...card.querySelectorAll(".slide")], frame = card.querySelector(".eh-frame");
+const capTitle = document.getElementById("capTitle"), capSub = document.getElementById("capSub");
+let si = 0, heroOn = true, cardHover = false;
+slides[0].classList.add("cur");
+function nextSlide() {
+  const old = slides[si]; si = (si + 1) % slides.length; const nw = slides[si];
+  nw.className = "slide"; void nw.offsetWidth;
+  old.className = "slide anim out"; nw.className = "slide anim cur";
+  [capTitle, capSub].forEach(el => el.classList.add("hide"));
+  setTimeout(() => { capTitle.textContent = CAPS[si][0]; capSub.textContent = CAPS[si][1]; [capTitle, capSub].forEach(el => el.classList.remove("hide")); }, 380);
+}
+let slideWait = 0, lastT = 0;
+function cardTick(dt) {
+  if (reduce || cardHover || !heroOn || document.hidden || !card.offsetParent) return;
+  slideWait += dt;
+  if (slideWait > 3.2) { slideWait = 0; nextSlide(); }
+}
+frame.addEventListener("pointerenter", () => { cardHover = true; });
+frame.addEventListener("pointerleave", () => { cardHover = false; slideWait = 0; frame.style.setProperty("--ry", "0deg"); frame.style.setProperty("--rx", "0deg"); });
+frame.addEventListener("pointermove", e => {
+  if (!fine || reduce) return;
+  const r = frame.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 2 - 1, y = (e.clientY - r.top) / r.height * 2 - 1;
+  frame.style.setProperty("--ry", (x * 7).toFixed(2) + "deg"); frame.style.setProperty("--rx", (-y * 5).toFixed(2) + "deg");
+});
+
+/* ---- field log: each line types itself, gets its ACK, and the next one arrives ---- */
+const LOG = [
+  "Configured VLANs and ACLs on Cisco equipment at Algérie Télécom.",
+  "Studied how IP runs over a VSAT satellite link at Algérie Télécom Satellite.",
+  "Trained XGBoost and DziriBERT on 15,000 comments at the Forsatic datathon.",
+  "Explored AI agents for SNOC support emails with Djezzy and Majesteye.",
+  "Mentored 30+ students through their first AI projects at AI Forge.",
+];
+const sheet = document.getElementById("sheet"), typedEl = document.getElementById("typed"), stamp = document.getElementById("stamp"), caret = document.getElementById("caret"), logMeta = document.getElementById("logMeta");
+let li = 0, typed = 0, stage = "typing", wait = .6;
+const pad2 = n => String(n).padStart(2, "0");
+function logTick(dt) {
+  if (!heroOn || document.hidden) return;
+  wait -= dt; if (wait > 0) return;
+  const msg = LOG[li];
+  if (stage === "typing") {
+    if (typed < msg.length) {
+      typed++; typedEl.textContent = msg.slice(0, typed);
+      wait = .034 + (/[,.]/.test(msg[typed - 1]) && typed < msg.length ? .3 : 0);
+      if (typed === msg.length) { stamp.classList.add("ready"); wait = 1.5; }
+    } else { stage = "press"; stamp.classList.add("pressed"); caret.style.visibility = "hidden"; wait = 1.1; }
+  } else if (stage === "press") { stage = "leave"; sheet.classList.add("leave"); wait = .6; }
+  else if (stage === "leave") {
+    li = (li + 1) % LOG.length; typed = 0; typedEl.textContent = "";
+    stamp.className = "stamp"; caret.style.visibility = ""; logMeta.textContent = `Entry ${pad2(li + 1)} / ${pad2(LOG.length)}`;
+    sheet.classList.remove("leave"); sheet.classList.add("enter"); void sheet.offsetWidth; sheet.classList.remove("enter");
+    stage = "typing"; wait = .7;
+  }
+}
+if (reduce) { typedEl.textContent = LOG[0]; stamp.classList.add("ready"); caret.style.display = "none"; }
+
+/* ---- ink spotlight: under the cursor the name turns to outlined type ---- */
+let spotReady = false, spotOpen = false, sx = 0, sy = 0, tx = 0, ty = 0, sr = 0, srT = 0, px = 0, py = 0, dx = 0, dy = 0;
+hero.addEventListener("pointermove", e => {
+  if (!fine || reduce) return;
+  px = e.clientX / innerWidth * 2 - 1; py = e.clientY / innerHeight * 2 - 1;
+  if (!spotReady || !wideQ.matches) return;
+  if (!spotOpen) { spotOpen = true; if (sr < 1) { sx = e.clientX; sy = e.clientY; } srT = 150; hero.classList.add("spot"); }
+  tx = e.clientX; ty = e.clientY;
+});
+hero.addEventListener("pointerleave", () => { spotOpen = false; srT = 0; px = py = 0; });
+function spotTick(dt) {
+  const k = 1 - Math.exp(-dt * 14);
+  sx += (tx - sx) * k; sy += (ty - sy) * k; sr += (srT - sr) * (1 - Math.exp(-dt * 9));
+  dx += (px - dx) * (1 - Math.exp(-dt * 3)); dy += (py - dy) * (1 - Math.exp(-dt * 3));
+  if (!spotOpen && sr < .5 && hero.classList.contains("spot")) hero.classList.remove("spot");
+  nameWords.forEach((w, i) => {
+    const depth = i ? 9 : 6;
+    w.style.transform = `translate3d(${(-dx * depth).toFixed(2)}px, ${(-dy * depth * .35).toFixed(2)}px, 0)`;
+    if (sr > .5) {
+      const r = w.getBoundingClientRect();
+      w.style.setProperty("--sx", (sx - r.left).toFixed(1) + "px");
+      w.style.setProperty("--sy", (sy - r.top).toFixed(1) + "px");
+      w.style.setProperty("--sr", sr.toFixed(1) + "px");
+    }
+  });
+}
+
+function heroLoop(now) {
+  const dt = Math.min(.05, (now - (lastT || now)) / 1000); lastT = now;
+  if (started) { cardTick(dt); if (!reduce) logTick(dt); }
+  if (heroOn && fine && !reduce) spotTick(dt);
+  requestAnimationFrame(heroLoop);
+}
+new IntersectionObserver(([en]) => { heroOn = en.isIntersecting; }).observe(hero);
+
+let started = false;
+function startHero() {
+  if (started) return; started = true;
+  hero.classList.add("go");
+  setTimeout(() => { spotReady = true; }, 2100);
+}
+
+/* ---- the opening: name traced in outline, flooded with light, then opened onto the page ---- */
+const splash = document.getElementById("splash");
+function runSplash() {
+  splash.hidden = false;
+  const root = document.documentElement; root.style.overflow = "hidden";
+  const wipe = document.getElementById("spWipeRect"), flood = document.getElementById("spFloodC");
+  // fit both lines to the same width as on the page
+  splash.querySelectorAll("text").forEach(t => { const target = t.classList.contains("sp1") ? 860 : 900; t.setAttribute("font-size", (+t.getAttribute("font-size") * target / t.getComputedTextLength()).toFixed(1)); });
+  const T = { draw: .1, drawDur: .75, flood: .7, floodDur: .65, open: 1.4, openDur: .85 };
+  let t0 = null, skipTo = 0, opened = false;
+  const skip = () => { if (!opened) skipTo = T.open; };
+  splash.addEventListener("pointerdown", skip); addEventListener("keydown", skip);
+  requestAnimationFrame(() => splash.classList.add("on"));
+  function step(now) {
+    if (t0 === null) t0 = now;
+    let t = (now - t0) / 1000;
+    if (skipTo && t < skipTo) { t0 -= (skipTo - t) * 1000; t = skipTo; skipTo = 0; }
+    wipe.setAttribute("width", (1000 * outQuint(clamp01((t - T.draw) / T.drawDur))).toFixed(1));
+    const f = inOut(clamp01((t - T.flood) / T.floodDur));
+    flood.setAttribute("cx", (-260 + 760 * f).toFixed(1)); flood.setAttribute("r", (70 + 690 * f).toFixed(1));
+    if (t >= T.open && !opened) { opened = true; startHero(); }
+    const o = inOut(clamp01((t - T.open) / T.openDur)), R = (Math.hypot(innerWidth, innerHeight) / 2 + 24) * o;
+    const mask = `radial-gradient(circle ${R.toFixed(1)}px at 50% 50%, transparent ${Math.max(0, R - 1).toFixed(1)}px, #000 ${R.toFixed(1)}px)`;
+    splash.style.webkitMaskImage = splash.style.maskImage = mask;
+    if (o >= 1) {
+      splash.remove(); root.style.overflow = ""; removeEventListener("keydown", skip);
+      try { sessionStorage.setItem("introSeen", "1"); } catch (e) {}
+      return;
+    }
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+let seen = false; try { seen = sessionStorage.getItem("introSeen") === "1"; } catch (e) {}
+const fontsIn = Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1200))]);
+fontsIn.then(() => {
+  nameWords.forEach(kern); fitName();
+  if (reduce || seen) { splash.remove(); startHero(); } else runSplash();
+  requestAnimationFrame(heroLoop);
+});
+addEventListener("resize", () => fitName());
+wideQ.addEventListener("change", fitName);
+
+/* ================= page motion ================= */
+const nav = document.getElementById("nav");
+
+// intro: words light up as you read down
+const intro = document.getElementById("intro");
+intro.innerHTML = intro.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(" ");
+const words = [...intro.querySelectorAll(".w")];
+
+// headings: letter width opens as they come into view
+const stretch = [...document.querySelectorAll(".stretch")];
+
+// experience: the frame on the right follows the job you're reading
+const jobs = document.getElementById("jobs");
+const medias = Object.fromEntries([...document.querySelectorAll(".media")].map(m => [m.dataset.id, m]));
+let z = 1, current = null;
+function show(id) {
+  if (id === current || !medias[id]) return;
+  current = id;
+  const m = medias[id];
+  m.style.zIndex = ++z;
+  m.classList.remove("shown"); void m.offsetWidth; m.classList.add("shown");
+  // keep the previous photo underneath until the new one has faded in, then let it go
+  clearTimeout(show.t);
+  show.t = setTimeout(() => Object.values(medias).forEach(x => { if (x !== m) x.classList.remove("shown"); }), 1300);
+}
+
+// photos in the page ease in as they arrive
+const rio = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); rio.unobserve(en.target); } }), { rootMargin: "0px 0px -8% 0px" });
+document.querySelectorAll(".job-inline, .shot").forEach(el => { el.classList.add("reveal"); rio.observe(el); });
+const jobEls = [...jobs.querySelectorAll(".job")];
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    jobEls.forEach(j => j.classList.toggle("active", j === en.target));
+    jobs.classList.add("live");
+    show(en.target.dataset.media);
+  });
+}, { rootMargin: "-45% 0px -45% 0px" });
+jobEls.forEach(j => io.observe(j));
+show("poste");
+
+// teaching: vertical scroll drives a sideways track
+const teach = document.getElementById("teaching"), track = document.getElementById("track");
+let teachRange = 0;
+function layoutTeach() {
+  if (innerWidth <= 900) { teach.style.height = ""; teachRange = 0; return; }
+  teachRange = Math.max(0, track.scrollWidth - innerWidth);
+  teach.style.height = (innerHeight + teachRange) + "px";
+}
+
+function onScroll() {
+  const vh = innerHeight, y = scrollY;
+  nav.classList.toggle("scrolled", y > 40);
+  progressBar.style.transform = `scaleX(${(y / Math.max(1, document.documentElement.scrollHeight - vh)).toFixed(4)})`;
+
+  const r = intro.getBoundingClientRect();
+  const p = clamp01((vh * .85 - r.top) / (r.height + vh * .35));
+  const n = Math.floor(p * words.length * 1.05);
+  words.forEach((w, i) => { w.classList.toggle("on", i < n); w.classList.toggle("cur", i === n - 1 && n < words.length); });
+
+  stretch.forEach(h => {
+    const b = h.getBoundingClientRect();
+    const k = reduce ? 1 : ease(clamp01((vh - b.top) / (vh * .75)));
+    h.style.setProperty("--wd", (60 + 60 * k).toFixed(1));
+  });
+
+  if (teachRange) {
+    const tr = teach.getBoundingClientRect();
+    const tp = clamp01(-tr.top / teachRange);
+    track.style.transform = `translate3d(${-tp * teachRange}px,0,0)`;
+  }
+}
+addEventListener("scroll", onScroll, { passive: true });
+addEventListener("resize", () => { layoutTeach(); onScroll(); });
+Promise.all([document.fonts.ready, ...[...track.querySelectorAll("img")].map(i => i.decode ? i.decode().catch(() => {}) : 0)]).then(() => { layoutTeach(); onScroll(); });
+layoutTeach(); onScroll();
+</script>
+</body>
 </html>

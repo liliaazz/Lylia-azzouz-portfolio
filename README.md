@@ -1,10 +1,11 @@
-# Lylia Portfolio — Hero Section
+# Lylia Azzouz, portfolio
 
- React 19 + TypeScript + Vite
+A single static page: `index.html`, the photos in `img/`, and the CV. There is no build step.
 
-## Stack
-- **React 19** + **TypeScript**
-- **Vite 5** (build tool)
-- **TailwindCSS 3** (utility-first styling)
-- **Framer Motion 11** (animations)
-- **clsx** (conditional classNames)
+Run it locally with any static server, for example:
+
+```
+python -m http.server 5173
+```
+
+Netlify serves the repository root as it is (see `netlify.toml`).
